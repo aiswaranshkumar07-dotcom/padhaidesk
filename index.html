@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Padhai Desk – NCERT &amp; CBSE Study Planner and Sample Papers</title>
+<meta name="claude:search" content="Padhai Desk is a study planner and practice sample paper maker for NCERT and CBSE students. Photograph note pages, get important questions from them, make a day-by-day plan and generate question papers with answer keys. It has a formal school style in navy, gold and maroon.">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f5f8;--card:#fff;--ink:#14213d;--mute:#566079;--line:#cfd6e2;--btn:#1b3a6b;box-sizing:border-box;color-scheme:light;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1524;--card:#172135;--ink:#e9eef8;--mute:#a5b0c7;--line:#2f3d5a;--btn:#35619f;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0e1524;--card:#172135;--ink:#e9eef8;--mute:#a5b0c7;--line:#2f3d5a;--btn:#35619f;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg) linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 32px;color:var(--ink);font:16px/1.6 Nunito,system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:24px 16px 48px}
+h1,h2{font-family:'Gochi Hand',cursive;font-weight:400;line-height:1.2;margin:0}
+h1{font-size:3rem}h1 span{background:linear-gradient(transparent 55%,var(--hi) 55%)}h2{font-size:1.8rem}
+nav{display:flex;gap:6px;margin:20px 0 0}
+nav a{padding:8px 16px;border-radius:14px 14px 0 0;background:var(--pink);color:var(--ink);text-decoration:none;font-weight:800}
+nav a[aria-current]{background:var(--card)}
+section{background:var(--card);padding:22px 18px;border-radius:0 18px 18px 18px;border:1px solid var(--line)}
+label{display:block;font-weight:800;margin-top:12px}
+input,select,textarea{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px}
+input[type=checkbox]{width:auto;margin-right:8px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.btn{display:inline-block;margin:16px 8px 0 0;padding:11px 20px;border:0;border-radius:99px;background:var(--btn);color:#fff;font:800 1rem Nunito,sans-serif;cursor:pointer}
+.btn input{position:absolute;opacity:0;width:1px}
+.btn:focus-within,:focus-visible{outline:3px solid #ff5c9a}
+.out{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:18px;border-left:3px solid var(--pink);padding-left:14px}
+#pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:16px;margin-top:20px}
+figure{margin:0;background:#fff;color:#27255f;padding:8px;box-shadow:0 4px 14px #0003;transform:rotate(-1.5deg)}
+figure:nth-child(even){transform:rotate(1.5deg)}
+figure img{width:100%;height:160px;object-fit:cover}
+figure button{border:0;background:none;color:#b3204f;font:inherit;cursor:pointer}
+.note{color:var(--mute);font-size:.9rem}
+.out img{display:block;width:100%;max-width:360px;background:#fff;border-radius:8px;margin:8px 0}
+@media print{nav,header,.btn,label,input,select,.row,.note{display:none!important}body{background:#fff;color:#000}section{border:0}}
+body{background:radial-gradient(var(--line) 1.3px,transparent 1.6px) 0 0/22px 22px,var(--bg);font-family:'Source Sans 3',system-ui,sans-serif}
+header{position:relative;margin-bottom:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='none' stroke='%23c9a227' stroke-opacity='.4' stroke-width='1.5'%3E%3Ccircle cx='12' cy='12' r='5'/%3E%3Cpath d='M44 8l8 14H36z'/%3E%3Cpath d='M12 46v12M6 52h12'/%3E%3Crect x='42' y='42' width='10' height='10' transform='rotate(45 47 47)'/%3E%3C/g%3E%3C/svg%3E"),radial-gradient(circle at 12% 120%,#2b4f8f 0 90px,transparent 91px),#14294d;color:#fff;text-align:center;padding:26px 16px 30px;border-radius:28px 6px 28px 6px}
+header::after{content:'';position:absolute;left:0;right:0;bottom:-13px;height:14px;background:#c9a227;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 14'%3E%3Cpath d='M0 0h28v7a14 7 0 0 1-28 0z'/%3E%3C/svg%3E") 0 0/28px 14px repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 14'%3E%3Cpath d='M0 0h28v7a14 7 0 0 1-28 0z'/%3E%3C/svg%3E") 0 0/28px 14px repeat-x}
+header p{margin:6px 0 0}
+h1,h2{font-family:'Source Serif 4',Georgia,serif;font-weight:700}h1{font-size:2.4rem}h1 span{background:none}h2{font-size:1.45rem;margin-bottom:14px}h2::before{content:'';display:inline-block;width:.6em;height:.6em;margin-right:.5em;background:#8b1e2d;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+header p[style]{font:italic 600 1rem 'Source Serif 4',Georgia,serif!important;color:#f0d478}
+nav{gap:4px}nav a{flex:1;text-align:center;padding:10px 6px;clip-path:polygon(0 100%,7% 0,93% 0,100% 100%);background:var(--line);font-weight:700}
+nav a[aria-current]{background:var(--card);box-shadow:inset 0 3px #8b1e2d}
+section{padding:28px 22px;border:2px solid var(--line);border-radius:4px 30px 4px 30px;outline:2px dashed #c9a227;outline-offset:-10px;background:var(--card)}
+input,select,textarea,.out img{border-radius:4px}
+.btn{border-radius:99px 10px 99px 10px;font-family:'Source Sans 3',sans-serif;transition:transform .15s}.btn:hover{transform:translateY(-2px);background:#8b1e2d}
+.btn:focus-within,:focus-visible{outline:3px solid #c9a227}
+.out{border:1px solid var(--line);border-left:6px solid #8b1e2d;border-radius:4px 20px 4px 20px;padding:14px 16px;background:var(--bg)}.out:empty{display:none}
+figure,figure:nth-child(even){position:relative;transform:none;box-shadow:none;border:1px solid var(--line);border-radius:18px 4px 18px 4px;margin-top:10px}figure::before{content:'';position:absolute;top:-9px;left:50%;width:54px;height:16px;background:#c9a22788;transform:translateX(-50%) rotate(-3deg)}
+@media print{header{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header><h1><span>Padhai Desk</span></h1><p style="font:1.4rem 'Gochi Hand',cursive;margin:4px 0 0">by Swaransh</p><p>Snap your notes, plan your week and practise with CBSE-style papers.</p></header>
+<nav><a href="#notes">My notes</a><a href="#plan">Planner</a><a href="#paper">Sample paper</a></nav>
+
+<section data-v="notes">
+<h2>My note pages</h2>
+<label for="tag">Subject or chapter</label><input id="tag" placeholder="Science, Light">
+<label class="btn">Take a photo<input type="file" accept="image/*" capture="environment" class="pick"></label>
+<label class="btn">Choose from gallery<input type="file" accept="image/*" multiple class="pick"></label>
+<p class="note" id="msg" role="status">Photos are saved in this browser only.</p>
+<div id="pages"></div>
+<h2 style="margin-top:28px">Important questions from my notes</h2>
+<label for="only">Only pages labelled (leave blank for latest)</label><input id="only" placeholder="Light">
+<button class="btn" id="mkimp">Find important questions</button>
+<p class="note">These are likely topics to practise, not a prediction of the real exam. Revise the full NCERT syllabus too.</p>
+<div class="out" id="impout" aria-live="polite"></div>
+</section>
+
+<section data-v="plan">
+<h2>Study planner</h2>
+<div class="row">
+<div><label for="pc">Class</label><select id="pc" class="cls"></select></div>
+<div><label for="days">Days until exam</label><input id="days" type="number" min="1" max="90" value="14"></div>
+<div><label for="hrs">Hours a day</label><input id="hrs" type="number" min="1" max="10" value="3"></div>
+</div>
+<label for="subs">Subjects and chapters</label><textarea id="subs" rows="3" placeholder="Maths: Polynomials, Triangles. Science: Light"></textarea>
+<label for="weak">What feels hard?</label><input id="weak" placeholder="Geometry proofs">
+<button class="btn" id="mkplan">Make my plan</button>
+<div class="out" id="planout" aria-live="polite"></div>
+</section>
+
+<section data-v="paper">
+<h2>Sample paper maker</h2>
+<div class="row">
+<div><label for="sc">Class</label><select id="sc" class="cls"></select></div>
+<div><label for="sub">Subject</label><input id="sub" placeholder="Science"></div>
+<div><label for="marks">Marks</label><select id="marks"><option>20</option><option selected>40</option><option>80</option></select></div>
+<div><label for="lvl">Level</label><select id="lvl"><option>Easy</option><option selected>Board level</option><option>Challenging</option></select></div>
+</div>
+<label for="chs">Chapters</label><input id="chs" placeholder="Light, Electricity">
+<label><input type="checkbox" id="use">Use my latest note photos</label>
+<button class="btn" id="mkpaper">Make sample paper</button>
+<button class="btn" id="key" hidden>Show answer key</button>
+<div class="out" id="paperout" aria-live="polite"></div>
+<div class="out" id="keyout" hidden></div>
+<p class="note">AI-made practice papers can have mistakes. Check the official pattern at cbseacademic.nic.in and your NCERT book.</p>
+</section>
+</main>
+<script>
+const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s);
+all('.cls').forEach(s=>{for(let i=6;i<=12;i++)s.add(new Option('Class '+i,i));s.value=10});
+function show(){const v=['plan','paper'].includes(location.hash.slice(1))?location.hash.slice(1):'notes';
+all('section').forEach(s=>s.hidden=s.dataset.v!==v);all('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
+onhashchange=show;show();
+
+let notes=[];try{notes=JSON.parse(localStorage.getItem('notes'))||[]}catch(e){}
+function save(){try{localStorage.setItem('notes',JSON.stringify(notes));$('#msg').textContent=notes.length+' page(s) saved in this browser.'}catch(e){$('#msg').textContent='Storage is full or blocked. New pages will be lost on closing. Delete some pages.'}}
+function draw(){$('#pages').replaceChildren(...notes.map((n,i)=>{const f=document.createElement('figure'),im=new Image(),c=document.createElement('figcaption'),b=document.createElement('button');
+im.src=n.src;im.alt=c.textContent=n.tag;b.textContent='Delete';b.onclick=()=>{if(b.textContent==='Delete'){b.textContent='Tap again to delete';return}notes.splice(i,1);save();draw()};f.append(im,c,b);return f}))}
+draw();
+all('.pick').forEach(p=>p.onchange=async()=>{for(const file of p.files){try{const bm=await createImageBitmap(file),k=Math.min(1,1100/Math.max(bm.width,bm.height)),c=document.createElement('canvas');
+c.width=bm.width*k;c.height=bm.height*k;c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
+notes.unshift({tag:$('#tag').value.trim()||'Untitled page',src:c.toDataURL('image/jpeg',.7)});save();draw()}catch(e){$('#msg').textContent='That photo could not be read. Try a JPG or PNG.'}}p.value=''});
+
+async function ask(btn,out,prompt,pics,need){
+ btn.disabled=true;out.textContent='Thinking…';
+ try{
+  const images=(pics||[]).slice(0,4).map(n=>n.src);
+  if(need&&pics&&pics.length>4)out.dataset.info='Read 4 of '+pics.length+' pages.\n\n';
+  const r=await fetch('/api/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt,images})});
+  if(r.status===429){out.textContent='Too many requests. Wait a minute and try again.';return}
+  if(!r.ok){let m='';try{m=(await r.json()).error}catch(_){}out.textContent='Problem: '+(m||('server error '+r.status)+'. The /api/ai backend may not be set up (see README).');return}
+  return (await r.json()).text}
+ catch(e){out.textContent='Could not finish. Please try again.'}
+ finally{btn.disabled=false}}
+function rich(el,text){el.replaceChildren(...text.split(/(<svg[\s\S]*?<\/svg>)/).map(p=>{if(!p.startsWith('<svg'))return document.createTextNode(p);
+if(!p.includes('xmlns='))p=p.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"');
+const im=new Image();im.alt='Question diagram';im.onerror=()=>im.replaceWith('(Diagram could not be drawn. Make the paper again.)');im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(p);return im}))}
+function toBlob(u){const b=atob(u.split(',')[1]);return new Blob([Uint8Array.from(b,c=>c.charCodeAt(0))],{type:'image/jpeg'})}
+
+$('#mkplan').onclick=async e=>{const o=$('#planout');if(!$('#subs').value.trim()){o.textContent='Add your subjects and chapters first.';return}
+const t=await ask(e.target,o,`Make a realistic ${$('#days').value}-day study plan for a CBSE Class ${$('#pc').value} student, ${$('#hrs').value} hours a day, following NCERT. Subjects and chapters: ${$('#subs').value}. Weak areas: ${$('#weak').value||'none given'}. Include short breaks, revision days, practice tests and enough sleep. Plain text, no markdown.`);
+if(t)o.textContent=t};
+
+$('#mkimp').onclick=async e=>{const o=$('#impout'),f=$('#only').value.trim().toLowerCase(),pics=notes.filter(n=>n.tag.toLowerCase().includes(f));
+if(!pics.length){o.textContent=notes.length?'No pages have that label.':'Add a photo of your notes first.';return}
+delete o.dataset.info;
+const t=await ask(e.target,o,'These images are a CBSE student\'s note pages. Read them and list the important exam-style questions based on what they cover, following NCERT and CBSE style. Group as 1 mark, 2 marks, 3 marks and 5 marks, most important first, each with a brief answer hint. Name the key topics first. If any page is unreadable, say so and do not guess its content. Plain text, no markdown.',pics,true);
+if(t)o.textContent=(o.dataset.info||'')+t};
+
+let key='';
+$('#mkpaper').onclick=async e=>{const o=$('#paperout');if(!$('#sub').value.trim()){o.textContent='Enter a subject first.';return}
+$('#key').hidden=$('#keyout').hidden=true;
+const t=await ask(e.target,o,`Write an original CBSE-style practice paper. Class ${$('#sc').value}, ${$('#sub').value}, chapters: ${$('#chs').value||'main NCERT chapters'}, exactly ${$('#marks').value} marks, ${$('#lvl').value}. Give time allowed and instructions. Use sections suited to the subject (MCQ, very short, short, long, case-based) with marks shown; make the marks add up. Then a line containing only ===KEY=== and the answer key with marking points. Plain text, no markdown. Where a question needs a figure (ray diagram, geometry, circuit, graph, labelled biology sketch), add one small inline <svg viewBox="0 0 360 220"> right after the question, with black strokes, fill none for shapes, black 14px text labels and no code fences. Use at most 3 diagrams, only where useful, and never reveal the answer in them.`,$('#use').checked&&notes);
+if(t){const [q,a]=t.split('===KEY===');rich(o,q.trim());key=(a||'').trim();$('#key').hidden=!key;$('#key').textContent='Show answer key'}};
+$('#key').onclick=e=>{const k=$('#keyout');rich(k,key);k.hidden=!k.hidden;e.target.textContent=k.hidden?'Show answer key':'Hide answer key'};
+</script>
+</body>
+</html>
