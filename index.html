@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Padhai Desk – NCERT &amp; CBSE Study Planner and Sample Papers</title>
-<meta name="claude:search" content="Padhai Desk is a study planner and practice sample paper maker for NCERT and CBSE students. Photograph note pages, get important questions from them, make a day-by-day plan and generate question papers with answer keys. It has a formal school style in navy, gold and maroon.">
+<title>Swaransh StudyDesk – NCERT &amp; CBSE Study Planner and Sample Papers</title>
+<meta name="description" content="Swaransh StudyDesk: free NCERT and CBSE study planner and sample paper maker for classes 6 to 12. Photograph your notes and get a study plan, practice papers with answer keys and important questions.">
+<meta property="og:title" content="Swaransh StudyDesk">
+<meta name="claude:search" content="Swaransh StudyDesk is a study planner and practice sample paper maker for NCERT and CBSE students. Photograph note pages, get important questions from them, make a day-by-day plan and generate question papers with answer keys. It has a formal school style in navy, gold and maroon.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f3f5f8;--card:#fff;--ink:#14213d;--mute:#566079;--line:#cfd6e2;--btn:#1b3a6b;box-sizing:border-box;color-scheme:light;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
@@ -54,8 +56,8 @@ figure,figure:nth-child(even){position:relative;transform:none;box-shadow:none;b
 </head>
 <body>
 <main>
-<header><h1><span>Padhai Desk</span></h1><p style="font:1.4rem 'Gochi Hand',cursive;margin:4px 0 0">by Swaransh</p><p>Snap your notes, plan your week and practise with CBSE-style papers.</p></header>
-<nav><a href="#notes">My notes</a><a href="#plan">Planner</a><a href="#paper">Sample paper</a></nav>
+<header><h1><span>Swaransh StudyDesk</span></h1><p>Snap your notes, plan your week and practise with CBSE-style papers.</p></header>
+<nav><a href="#notes">My notes</a><a href="#plan">Planner</a><a href="#paper">Sample paper</a><a href="#ask">Ask AI</a></nav>
 
 <section data-v="notes">
 <h2>My note pages</h2>
@@ -100,11 +102,21 @@ figure,figure:nth-child(even){position:relative;transform:none;box-shadow:none;b
 <div class="out" id="keyout" hidden></div>
 <p class="note">AI-made practice papers can have mistakes. Check the official pattern at cbseacademic.nic.in and your NCERT book.</p>
 </section>
+<section data-v="ask">
+<h2>Ask AI</h2>
+<div class="row"><div><label for="ac">Class</label><select id="ac" class="cls"></select></div>
+<div><label for="asub">Subject</label><input id="asub" placeholder="Maths"></div></div>
+<label for="aq">Your doubt</label><textarea id="aq" rows="3" placeholder="Why do the angles of a quadrilateral add up to 360 degrees?"></textarea>
+<label class="btn">Add photo of a question<input type="file" accept="image/*" capture="environment" id="aphoto"></label><span id="aname" class="note" role="status"></span>
+<button class="btn" id="mkask">Ask</button>
+<div class="out" id="askout" aria-live="polite"></div>
+<p class="note">The AI can make mistakes. Check answers with your NCERT book and your teacher.</p>
+</section>
 </main>
 <script>
 const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s);
 all('.cls').forEach(s=>{for(let i=6;i<=12;i++)s.add(new Option('Class '+i,i));s.value=10});
-function show(){const v=['plan','paper'].includes(location.hash.slice(1))?location.hash.slice(1):'notes';
+function show(){const v=['plan','paper','ask'].includes(location.hash.slice(1))?location.hash.slice(1):'notes';
 all('section').forEach(s=>s.hidden=s.dataset.v!==v);all('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
 onhashchange=show;show();
 
@@ -149,6 +161,12 @@ $('#key').hidden=$('#keyout').hidden=true;
 const t=await ask(e.target,o,`Write an original CBSE-style practice paper. Class ${$('#sc').value}, ${$('#sub').value}, chapters: ${$('#chs').value||'main NCERT chapters'}, exactly ${$('#marks').value} marks, ${$('#lvl').value}. Give time allowed and instructions. Use sections suited to the subject (MCQ, very short, short, long, case-based) with marks shown; make the marks add up. Then a line containing only ===KEY=== and the answer key with marking points. Plain text, no markdown. Where a question needs a figure (ray diagram, geometry, circuit, graph, labelled biology sketch), add one small inline <svg viewBox="0 0 360 220"> right after the question, with black strokes, fill none for shapes, black 14px text labels and no code fences. Use at most 3 diagrams, only where useful, and never reveal the answer in them.`,$('#use').checked&&notes);
 if(t){const [q,a]=t.split('===KEY===');rich(o,q.trim());key=(a||'').trim();$('#key').hidden=!key;$('#key').textContent='Show answer key'}};
 $('#key').onclick=e=>{const k=$('#keyout');rich(k,key);k.hidden=!k.hidden;e.target.textContent=k.hidden?'Show answer key':'Hide answer key'};
+let qimg=null,hist=[];
+$('#aphoto').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const bm=await createImageBitmap(f),k=Math.min(1,1100/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=bm.width*k;c.height=bm.height*k;c.getContext('2d').drawImage(bm,0,0,c.width,c.height);qimg={src:c.toDataURL('image/jpeg',.7)};$('#aname').textContent=' Photo added'}catch(_){$('#aname').textContent=' Could not read that photo'}e.target.value=''};
+$('#mkask').onclick=async e=>{const o=$('#askout'),q=$('#aq').value.trim();if(!q&&!qimg){o.textContent='Type your doubt or add a photo first.';return}
+const h=hist.slice(-2).map(x=>'Student: '+x.q+'\nTutor: '+x.a.slice(0,500)).join('\n\n');
+const t=await ask(e.target,o,'You are a friendly CBSE and NCERT tutor for a Class '+$('#ac').value+' student'+($('#asub').value?' studying '+$('#asub').value:'')+'. Explain step by step in simple language using NCERT methods. Keep it under 250 words unless asked for more. If the question is not about studies, politely say you can only help with studies. If a photo is attached, it shows the question. Never give harmful or unsafe advice.'+(h?'\n\nEarlier chat:\n'+h:'')+'\n\nStudent question: '+(q||'Solve the question in the photo.')+'\nPlain text, no markdown.',qimg?[qimg]:null,true);
+if(t){o.textContent=t;hist.push({q:q||'(photo)',a:t});qimg=null;$('#aname').textContent='';$('#aq').value=''}};
 </script>
 </body>
 </html>
