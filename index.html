@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Swaransh StudyDesk – NCERT &amp; CBSE Study Planner and Sample Papers</title>
-<meta name="description" content="Swaransh StudyDesk: free NCERT and CBSE study planner and sample paper maker for classes 6 to 12. Photograph your notes and get a study plan, practice papers with answer keys and important questions.">
+<meta name="description" content="Swaransh StudyDesk: free NCERT and CBSE study planner and sample paper maker for classes 6 to 12. Photograph your notes and get a study plan, practice papers with answer keys, quizzes, flashcards and important questions.">
 <meta property="og:title" content="Swaransh StudyDesk">
 <meta name="claude:search" content="Swaransh StudyDesk is a study planner and practice sample paper maker for NCERT and CBSE students. Photograph note pages, get important questions from them, make a day-by-day plan and generate question papers with answer keys. It has a formal school style in navy, gold and maroon.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
@@ -52,12 +52,20 @@ input,select,textarea,.out img{border-radius:4px}
 .out{border:1px solid var(--line);border-left:6px solid #8b1e2d;border-radius:4px 20px 4px 20px;padding:14px 16px;background:var(--bg)}.out:empty{display:none}
 figure,figure:nth-child(even){position:relative;transform:none;box-shadow:none;border:1px solid var(--line);border-radius:18px 4px 18px 4px;margin-top:10px}figure::before{content:'';position:absolute;top:-9px;left:50%;width:54px;height:16px;background:#c9a22788;transform:translateX(-50%) rotate(-3deg)}
 @media print{header{display:none}}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:10px 14px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:4px 14px 4px 14px;cursor:pointer}
+.opt:disabled{color:var(--ink);cursor:default}
+.opt.ok{border-color:#1a8f4a;background:rgba(26,143,74,.22)}.opt.bad{border-color:#d0345f;background:rgba(208,52,95,.22)}
+.fc{min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;margin:12px 0;border:2px dashed #c9a227;border-radius:4px 24px 4px 24px;background:var(--bg);cursor:pointer;font-size:1.15rem}
+.fc small{color:var(--mute);margin-bottom:8px}
+.time{font:700 4rem 'Source Serif 4',Georgia,serif;text-align:center;margin:10px 0}
+nav{overflow-x:auto}nav a{flex:0 0 auto;min-width:96px;padding:10px 18px;white-space:nowrap}
+#langbox{margin-top:10px;font-size:.9rem}
 </style>
 </head>
 <body>
 <main>
-<header><h1><span>Swaransh StudyDesk</span></h1><p>Snap your notes, plan your week and practise with CBSE-style papers.</p></header>
-<nav><a href="#notes">My notes</a><a href="#plan">Planner</a><a href="#paper">Sample paper</a><a href="#ask">Ask AI</a></nav>
+<header><h1><span>Swaransh StudyDesk</span></h1><p>Snap your notes, plan your week and practise with CBSE-style papers.</p><div id="langbox"><label for="lang" style="display:inline;margin:0">Answers in</label> <select id="lang" style="width:auto;padding:4px 8px"><option value="en">English</option><option value="hi">हिन्दी</option></select></div></header>
+<nav><a href="#notes">My notes</a><a href="#plan">Planner</a><a href="#paper">Sample paper</a><a href="#ask">Ask AI</a><a href="#quiz">Quiz</a><a href="#cards">Flashcards</a><a href="#timer">Timer</a></nav>
 
 <section data-v="notes">
 <h2>My note pages</h2>
@@ -112,11 +120,37 @@ figure,figure:nth-child(even){position:relative;transform:none;box-shadow:none;b
 <div class="out" id="askout" aria-live="polite"></div>
 <p class="note">The AI can make mistakes. Check answers with your NCERT book and your teacher.</p>
 </section>
+<section data-v="quiz">
+<h2>Quiz mode</h2>
+<div class="row"><div><label for="qc">Class</label><select id="qc" class="cls"></select></div>
+<div><label for="qsub">Subject</label><input id="qsub" placeholder="Science"></div>
+<div><label for="qn">Questions</label><select id="qn"><option>5</option><option selected>10</option></select></div></div>
+<label for="qch">Chapters</label><input id="qch" placeholder="Light">
+<button class="btn" id="mkquiz">Start quiz</button>
+<div class="out" id="quizout" aria-live="polite"></div>
+<div id="quizbox"></div>
+</section>
+<section data-v="cards">
+<h2>Flashcards</h2>
+<label for="fcl">Make cards from my note pages labelled (blank for latest)</label><input id="fcl" placeholder="Light">
+<label for="fct">Or type a topic instead</label><input id="fct" placeholder="Class 10 Science: Reflection of light">
+<button class="btn" id="mkcards">Make flashcards</button>
+<div class="out" id="cardout" aria-live="polite"></div>
+<div id="cardbox"></div>
+</section>
+<section data-v="timer">
+<h2>Study timer</h2>
+<p class="note">25 minutes of focus, then a 5 minute break. A finished focus session counts towards your streak.</p>
+<div class="time" id="tdisp">25:00</div>
+<p id="tmode" style="text-align:center;font-weight:800">Focus</p>
+<div style="text-align:center"><button class="btn" id="tgo">Start</button><button class="btn" id="trs">Reset</button></div>
+<p class="note" id="strk" style="text-align:center"></p>
+</section>
 </main>
 <script>
 const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s);
 all('.cls').forEach(s=>{for(let i=6;i<=12;i++)s.add(new Option('Class '+i,i));s.value=10});
-function show(){const v=['plan','paper','ask'].includes(location.hash.slice(1))?location.hash.slice(1):'notes';
+function show(){const v=['plan','paper','ask','quiz','cards','timer'].includes(location.hash.slice(1))?location.hash.slice(1):'notes';
 all('section').forEach(s=>s.hidden=s.dataset.v!==v);all('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
 onhashchange=show;show();
 
@@ -134,7 +168,7 @@ async function ask(btn,out,prompt,pics,need){
  try{
   const images=(pics||[]).slice(0,4).map(n=>n.src);
   if(need&&pics&&pics.length>4)out.dataset.info='Read 4 of '+pics.length+' pages.\n\n';
-  const r=await fetch('/api/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt,images})});
+  const r=await fetch('/api/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:prompt+langNote(),images})});
   if(r.status===429){out.textContent='Too many requests. Wait a minute and try again.';return}
   if(!r.ok){let m='';try{m=(await r.json()).error}catch(_){}out.textContent='Problem: '+(m||('server error '+r.status)+'. The /api/ai backend may not be set up (see README).');return}
   return (await r.json()).text}
@@ -167,6 +201,58 @@ $('#mkask').onclick=async e=>{const o=$('#askout'),q=$('#aq').value.trim();if(!q
 const h=hist.slice(-2).map(x=>'Student: '+x.q+'\nTutor: '+x.a.slice(0,500)).join('\n\n');
 const t=await ask(e.target,o,'You are a friendly CBSE and NCERT tutor for a Class '+$('#ac').value+' student'+($('#asub').value?' studying '+$('#asub').value:'')+'. Explain step by step in simple language using NCERT methods. Keep it under 250 words unless asked for more. If the question is not about studies, politely say you can only help with studies. If a photo is attached, it shows the question. Never give harmful or unsafe advice.'+(h?'\n\nEarlier chat:\n'+h:'')+'\n\nStudent question: '+(q||'Solve the question in the photo.')+'\nPlain text, no markdown.',qimg?[qimg]:null,true);
 if(t){o.textContent=t;hist.push({q:q||'(photo)',a:t});qimg=null;$('#aname').textContent='';$('#aq').value=''}};
+let lang='en';try{lang=localStorage.getItem('lang')||'en'}catch(_){}
+function langNote(){return lang==='hi'?'\nWrite all text meant for the student in simple Hindi (Devanagari script). Keep any JSON keys in English.':''}
+$('#lang').value=lang;$('#lang').onchange=e=>{lang=e.target.value;try{localStorage.setItem('lang',lang)}catch(_){}};
+function parseJ(t){return JSON.parse(t.slice(t.indexOf('['),t.lastIndexOf(']')+1))}
+function mkbtn(text,fn){const b=document.createElement('button');b.className='btn';b.textContent=text;b.onclick=fn;return b}
+
+let qz=[],qi=0,qs=0;
+$('#mkquiz').onclick=async e=>{const o=$('#quizout');$('#quizbox').replaceChildren();
+ if(!$('#qsub').value.trim()){o.textContent='Enter a subject first.';return}
+ const t=await ask(e.target,o,`Make ${$('#qn').value} multiple-choice questions for a CBSE Class ${$('#qc').value} student. Subject: ${$('#qsub').value}. Chapters: ${$('#qch').value||'main NCERT chapters'}. Follow NCERT. Reply with only a JSON array, no markdown and no code fences. Each item: {"q":"question","o":["option","option","option","option"],"a":index of the correct option from 0 to 3,"e":"one sentence explanation"}. Keep the JSON keys in English.`);
+ if(!t)return;
+ try{qz=parseJ(t).filter(x=>x&&x.q&&Array.isArray(x.o)&&x.o.length>=2&&Number.isInteger(x.a)&&x.a>=0&&x.a<x.o.length);if(!qz.length)throw 0}catch(_){o.textContent='The AI reply could not be read. Please try again.';return}
+ qi=0;qs=0;o.textContent='';showQ()};
+function showQ(){const box=$('#quizbox');box.replaceChildren();
+ if(qi>=qz.length){const h=document.createElement('p');h.style.fontWeight='800';h.textContent='Score: '+qs+' out of '+qz.length;box.append(h);return}
+ const x=qz[qi],h=document.createElement('p'),ex=document.createElement('p'),nx=mkbtn(qi+1<qz.length?'Next':'See score',()=>{qi++;showQ()});
+ h.style.fontWeight='800';h.textContent=(qi+1)+'/'+qz.length+'. '+x.q;box.append(h);
+ const btns=x.o.map((t,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=String(t);
+  b.onclick=()=>{btns.forEach((c,j)=>{c.disabled=true;if(j===x.a)c.classList.add('ok')});if(i===x.a)qs++;else b.classList.add('bad');ex.textContent=(i===x.a?'Correct. ':'Not quite. ')+(x.e||'');nx.hidden=false};
+  box.append(b);return b});
+ ex.className='note';nx.hidden=true;box.append(ex,nx)}
+
+let fc=[],fi=0,fb=false;
+$('#mkcards').onclick=async e=>{const o=$('#cardout');$('#cardbox').replaceChildren();delete o.dataset.info;
+ const f=$('#fcl').value.trim().toLowerCase(),topic=$('#fct').value.trim(),pics=notes.filter(n=>n.tag.toLowerCase().includes(f));
+ if(!topic&&!pics.length){o.textContent=notes.length?'No pages have that label. Type a topic instead.':'Add a note photo first, or type a topic.';return}
+ const fmt=' Reply with only a JSON array, no markdown and no code fences. Each item: {"f":"front: a short question or term","b":"back: a short answer"}. Keep the JSON keys in English.';
+ const t=await ask(e.target,o,topic?'Make 10 flashcards for a CBSE student on this NCERT topic: '+topic+'.'+fmt:'These images are a CBSE student\'s note pages. Make 10 flashcards from what they cover. If a page is unreadable, say nothing about it.'+fmt,topic?null:pics,!topic);
+ if(!t)return;
+ try{fc=parseJ(t).filter(x=>x&&x.f&&x.b);if(!fc.length)throw 0}catch(_){o.textContent='The AI reply could not be read. Please try again.';return}
+ fi=0;fb=false;o.textContent=o.dataset.info?o.dataset.info.trim():'';showC()};
+function showC(){const box=$('#cardbox');box.replaceChildren();const c=fc[fi],d=document.createElement('div'),lab=document.createElement('small'),txt=document.createElement('div'),cnt=document.createElement('span');
+ d.className='fc';d.tabIndex=0;d.setAttribute('role','button');lab.textContent=fb?'Answer (tap to flip back)':'Question (tap to flip)';txt.textContent=String(fb?c.b:c.f);d.append(lab,txt);
+ const flip=()=>{fb=!fb;showC();$('#cardbox .fc').focus()};d.onclick=flip;d.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();flip()}};
+ cnt.className='note';cnt.textContent=' '+(fi+1)+' of '+fc.length;
+ box.append(d,mkbtn('Back',()=>{if(fi>0){fi--;fb=false;showC()}}),mkbtn('Next',()=>{if(fi<fc.length-1){fi++;fb=false;showC()}}),cnt)}
+
+let tEnd=0,tLeft=1500,tMode='focus',tid=null;
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function getS(){try{return JSON.parse(localStorage.getItem('streak'))||{}}catch(_){return{}}}
+function drawS(){const s=getS(),d=ymd(new Date()),y=ymd(new Date(Date.now()-864e5));
+ const n=(s.last===d||s.last===y)?(s.n||0):0,c=s.last===d?(s.c||0):0;
+ $('#strk').textContent='Streak: '+n+(n===1?' day':' days')+' in a row. Focus sessions today: '+c+'.'}
+function credit(){const s=getS(),d=ymd(new Date()),y=ymd(new Date(Date.now()-864e5));
+ if(s.last!==d){s.n=s.last===y?(s.n||0)+1:1;s.last=d;s.c=0}s.c=(s.c||0)+1;try{localStorage.setItem('streak',JSON.stringify(s))}catch(_){}drawS()}
+function drawT(){const m=Math.floor(tLeft/60),r=tLeft%60;$('#tdisp').textContent=String(m).padStart(2,'0')+':'+String(r).padStart(2,'0');$('#tmode').textContent=tMode==='focus'?'Focus':'Break';$('#tgo').textContent=tid?'Pause':'Start'}
+function tick(){tLeft=Math.max(0,Math.round((tEnd-Date.now())/1000));if(tLeft>0){drawT();return}
+ clearInterval(tid);tid=null;try{const a=new AudioContext(),o=a.createOscillator();o.connect(a.destination);o.start();setTimeout(()=>{o.stop();a.close()},500)}catch(_){}
+ if(tMode==='focus'){credit();tMode='break';tLeft=300}else{tMode='focus';tLeft=1500}drawT()}
+$('#tgo').onclick=()=>{if(tid){clearInterval(tid);tid=null}else{tEnd=Date.now()+tLeft*1000;tid=setInterval(tick,500)}drawT()};
+$('#trs').onclick=()=>{clearInterval(tid);tid=null;tMode='focus';tLeft=1500;drawT()};
+drawT();drawS();
 </script>
 </body>
 </html>
